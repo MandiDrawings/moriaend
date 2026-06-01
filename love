@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End</title>
+
+<style>
+    body {
+        background: black;
+        color: white;
+        font-family: "Courier New", monospace;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        text-align: center;
+        padding: 20px;
+        overflow: hidden;
+    }
+
+    .container {
+        max-width: 650px;
+        position: relative;
+        z-index: 2;
+        width: 100%;
+    }
+
+    /* 🌙 ÉTOILES */
+    .stars {
+        font-size: 20px;
+        margin-bottom: 10px;
+        letter-spacing: 6px;
+        opacity: 0.9;
+    }
+
+    .starfield {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .starfield span {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0;
+        animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+        0% { opacity: 0; transform: scale(0.5); }
+        50% { opacity: 1; }
+        100% { opacity: 0; transform: scale(1.2); }
+    }
+
+    /* 🌑 LUNE */
+    .moon {
+        font-size: 22px;
+        margin: 10px 0;
+        opacity: 0.9;
+    }
+
+    /* 🪨 EFFET GRAVÉ */
+    .engraved {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        opacity: 0;
+        animation: fadeIn 3s ease forwards;
+        color: #f5f5f5;
+        text-shadow:
+            0 1px 0 #000,
+            0 -1px 0 #222,
+            1px 0 0 #111;
+        letter-spacing: 0.5px;
+        padding: 0 15px;
+        margin: 0 auto;
+        word-wrap: break-word;
+    }
+
+    .heart {
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+    .secret {
+        margin-top: 25px;
+        font-size: 0.9rem;
+        opacity: 0;
+        animation: fadeIn 3s ease forwards;
+        animation-delay: 3.5s;
+        color: rgba(255,255,255,0.75);
+    }
+
+    @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(8px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ✨ ciel étoilé -->
+<div class="starfield" id="stars"></div>
+
+<div class="container">
+
+    <div class="stars">✦ ✦ ✦ ✦ ✦</div>
+    <div class="moon">☾</div>
+
+    <div class="engraved">
+        We have walked this path together.<br><br>
+
+        Through hidden words, silent roads, and distant lights…<br>
+        nothing was ever truly separate.
+    </div>
+
+    <div class="heart">♥</div>
+
+    <div class="secret">
+        and even now… something lingers where the road ends
+    </div>
+
+</div>
+
+<script>
+    // ✨ génération des étoiles scintillantes
+    const starContainer = document.getElementById("stars");
+
+    for (let i = 0; i < 60; i++) {
+        const star = document.createElement("span");
+        star.style.top = Math.random() * 100 + "%";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 5 + "s";
+        star.style.animationDuration = (2 + Math.random() * 3) + "s";
+        starContainer.appendChild(star);
+    }
+</script>
+
+</body>
+</html>
